@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gobble Dash — Thanksgiving Great Escape</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- Live Gameplay HUD -->
+    <header id="hud" class="hud hidden" aria-label="Game Status">
+      <div class="hud-group">
+        <div class="hud-pill hud-stage" id="hud-stage">STAGE 1 · FARMYARD</div>
+        <div class="hud-pill">
+          <span class="hud-label">SCORE</span>
+          <span class="hud-value" id="hud-score">0</span>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">DISTANCE</span>
+          <span class="hud-value" id="hud-distance">0 / 1000m</span>
+        </div>
+      </div>
+
+      <div class="hud-progress-wrap" title="Escape Progress to Freedom Woods">
+        <div class="hud-progress-track">
+          <div class="hud-progress-fill" id="hud-progress"></div>
+        </div>
+        <span class="hud-progress-icon">🌲 FREEDOM</span>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill">
+          <span class="hud-label">DASH</span>
+          <div class="stamina-track"><div class="stamina-fill" id="hud-stamina"></div></div>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-label">LIVES</span>
+          <span class="hud-lives" id="hud-lives">❤️❤️❤️</span>
+        </div>
+        <button id="btn-mute" class="icon-btn" type="button" title="Toggle Sound (M)">🔊</button>
+      </div>
+    </header>
+
+    <!-- Alert / Combo Toast -->
+    <div id="hud-banner" class="hud-banner hidden"></div>
+
+    <!-- Title Screen Overlay -->
+    <section id="screen-title" class="overlay">
+      <div class="card title-card">
+        <div class="badge-pill">THANKSGIVING GREAT ESCAPE</div>
+        <h1>GOBBLE DASH</h1>
+        <p class="subtitle">
+          Outrun Farmer Ezekiel, duck into haystacks &amp; cider barrels, and dodge blazing ovens and flying carving knives across 1,000 meters to Freedom Woods!
+        </p>
+
+        <div class="controls-grid">
+          <div class="ctrl-item"><kbd>A / D</kbd> or <kbd>← / →</kbd><span>Run</span></div>
+          <div class="ctrl-item"><kbd>W / Space</kbd><span>Jump / Double-Flap</span></div>
+          <div class="ctrl-item"><kbd>Shift</kbd><span>Feather Dash</span></div>
+          <div class="ctrl-item"><kbd>E</kbd> or <kbd>Click</kbd><span>Hide in Cover</span></div>
+        </div>
+
+        <div class="stage-preview-row">
+          <span class="stage-chip">🌾 0–350m Farmyard</span>
+          <span class="stage-chip">🏚️ 350–700m Harvest Barn</span>
+          <span class="stage-chip">🔥 700–1000m Kitchen Gauntlet</span>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-start" class="primary-btn" type="button">START ESCAPE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- End Screen Overlay (Escaped or Caught) -->
+    <section id="screen-end" class="overlay hidden">
+      <div class="card end-card" id="end-card">
+        <div class="badge-pill" id="end-badge">FREEDOM!</div>
+        <h2 id="end-title">YOU ESCAPED!</h2>
+        <p class="subtitle" id="end-subtitle">
+          The turkey made it past the kitchen and into the autumn woods!
+        </p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">FINAL SCORE</span>
+            <span class="stat-val" id="stat-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">DISTANCE</span>
+            <span class="stat-val" id="stat-distance">0m</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">KNIVES DODGED</span>
+            <span class="stat-val" id="stat-knives">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">BEST SCORE</span>
+            <span class="stat-val" id="stat-best">0</span>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="btn-restart" class="primary-btn" type="button">PLAY AGAIN</button>
+          <button id="btn-menu" class="secondary-btn" type="button">TITLE MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
